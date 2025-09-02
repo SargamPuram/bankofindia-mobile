@@ -4,13 +4,13 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-const verifyRoutes = require("./routes/verify-everything");
-const enrollRoutes = require("./routes/enroll");
+const verifyRoutes = require("./routes/login");
+const enrollRoutes = require("./routes/enrollment");
 const sessionEventsRoute = require('./routes/sessionEvents');
 const getEventsRoute = require('./routes/test-verify-data');
 const signatureRoutes = require('./routes/signatureRoutes');
 const sessionVerify = require("./routes/verifySession");
-
+const sessionRoutes = require('./routes/session');
 
 const app = express();
 app.use(cors());
@@ -21,6 +21,9 @@ app.use('/session-events', sessionEventsRoute);
 app.use('/api/signatures', signatureRoutes);
 app.use('/test-verify-data', getEventsRoute);
 app.use('/verify-session', sessionVerify);
+// in your main server file
+
+app.use('/session', sessionRoutes);
 
 // basic test route
 app.get("/", (req, res) => {

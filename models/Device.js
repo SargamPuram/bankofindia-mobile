@@ -11,6 +11,11 @@ const deviceSchema = new mongoose.Schema({
   isRooted: { type: Boolean, default: false },
   lastLatitude: { type: Number },
   lastLongitude: { type: Number },
+  lastIpAddress: { type: String },
+  lastIpAsn: { type: String }, // e.g., "AS15169 Google LLC"
+  lastIpType: { type: String, enum: ['Cellular', 'Residential', 'VPN', 'DataCenter'] },
+  lastWifiBssid: { type: String }, // MAC Address of the WiFi router
+  playIntegrityVerdict: { type: String, enum: ['MEETS_DEVICE_INTEGRITY', 'MEETS_BASIC_INTEGRITY', 'FAILED'] },
   createdAt: { type: Date, default: Date.now },
   lastSeenAt: { type: Date, default: Date.now }
 });
